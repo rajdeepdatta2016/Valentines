@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Valentine Surprise 💘</title>
+    <style>
+      :root {
+        --bg1: #ff9a9e;
+        --bg2: #fad0c4;
+        --card: #ffffffcc;
+        --text: #1f1f1f;
+        --muted: #5b5b5b;
+        --yes: #ff2d55;
+        --yes2: #ff5e7a;
+        --no: #222;
+        --shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+        --radius: 26px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family:
+          ui-sans-serif,
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto,
+          Arial,
+          "Apple Color Emoji",
+          "Segoe UI Emoji";
+        color: var(--text);
+        background:
+          radial-gradient(1200px 700px at 20% 10%, #fff5, transparent 55%),
+          radial-gradient(1000px 600px at 90% 20%, #fff6, transparent 55%),
+          linear-gradient(135deg, var(--bg1), var(--bg2));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 22px;
+        overflow: hidden;
+      }
+
+      /* floating hearts */
+      .hearts {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 0;
+      }
+      .heart {
+        position: absolute;
+        font-size: 18px;
+        opacity: 0.35;
+        animation: floatUp linear infinite;
+        filter: blur(0.2px);
+      }
+      @keyframes floatUp {
+        from {
+          transform: translateY(20vh) translateX(0) rotate(0deg);
+        }
+        to {
+          transform: translateY(-120vh) translateX(40px) rotate(25deg);
+        }
+      }
+
+      .card {
+        width: min(720px, 100%);
+        background: var(--card);
+        border: 1px solid rgba(255, 255, 255, 0.6);
+        backdrop-filter: blur(14px);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        padding: 34px 26px;
+        position: relative;
+        z-index: 2;
+      }
+
+      .top {
+        display: flex;
+        gap: 18px;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        text-align: center;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.7);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+        font-weight: 700;
+        letter-spacing: 0.2px;
+      }
+
+      h1 {
+        margin: 6px 0 0;
+        font-size: clamp(26px, 3.6vw, 40px);
+        line-height: 1.1;
+      }
+
+      .name {
+        background: linear-gradient(90deg, #ff2d55, #ff7aa0);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        font-weight: 900;
+      }
+
+      p {
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 16px;
+      }
+
+      .arena {
+        margin-top: 26px;
+        height: 240px;
+        border-radius: 22px;
+        background: rgba(255, 255, 255, 0.55);
+        border: 1px solid rgba(255, 255, 255, 0.7);
+        position: relative;
+        overflow: hidden;
+        padding: 18px;
+      }
+
+      .buttons {
+        position: absolute;
+        inset: 18px;
+      }
+
+      button {
+        border: none;
+        cursor: pointer;
+        font-weight: 800;
+        letter-spacing: 0.2px;
+        border-radius: 999px;
+        padding: 14px 20px;
+        min-width: 150px;
+        font-size: 18px;
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.12);
+        transition:
+          transform 0.12s ease,
+          box-shadow 0.12s ease;
+        user-select: none;
+      }
+
+      button:active {
+        transform: scale(0.98);
+      }
+
+      #yesBtn {
+        background: linear-gradient(135deg, var(--yes), var(--yes2));
+        color: white;
+        position: absolute;
+        left: 22px;
+        bottom: 22px;
+      }
+
+      #yesBtn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 18px 40px rgba(255, 45, 85, 0.28);
+      }
+
+      #noBtn {
+        background: rgba(20, 20, 20, 0.9);
+        color: white;
+        position: absolute;
+        right: 22px;
+        bottom: 22px;
+      }
+
+      #noBtn:hover {
+        transform: translateY(-2px);
+      }
+
+      .msg {
+        position: absolute;
+        left: 22px;
+        right: 22px;
+        bottom: 92px;
+        padding: 14px 16px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.75);
+        border: 1px solid rgba(255, 255, 255, 0.75);
+        box-shadow: 0 10px 22px rgba(0, 0, 0, 0.08);
+        font-weight: 700;
+        color: #2a2a2a;
+        text-align: center;
+        min-height: 54px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .msg small {
+        font-weight: 600;
+        color: #6b6b6b;
+      }
+
+      .footer {
+        margin-top: 18px;
+        text-align: center;
+        color: rgba(0, 0, 0, 0.55);
+        font-size: 13px;
+      }
+
+      /* YES page */
+      .yesPage {
+        display: none;
+        text-align: center;
+        padding: 12px 4px 2px;
+      }
+
+      .big {
+        font-size: clamp(26px, 3.6vw, 42px);
+        margin: 6px 0 8px;
+        line-height: 1.1;
+      }
+
+      .loveCard {
+        margin: 16px auto 0;
+        width: min(560px, 100%);
+        background: rgba(255, 255, 255, 0.72);
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        border-radius: 22px;
+        padding: 18px 18px;
+        box-shadow: 0 18px 45px rgba(0, 0, 0, 0.12);
+        text-align: left;
+      }
+
+      .loveCard h2 {
+        margin: 0 0 8px;
+        font-size: 18px;
+      }
+
+      .loveCard p {
+        margin: 0;
+        color: #333;
+        line-height: 1.6;
+      }
+
+      .backBtn {
+        margin-top: 16px;
+        background: rgba(255, 255, 255, 0.75);
+        color: #111;
+        border: 1px solid rgba(255, 255, 255, 0.8);
+        box-shadow: 0 14px 30px rgba(0, 0, 0, 0.1);
+      }
+
+      @media (max-width: 520px) {
+        button {
+          min-width: 130px;
+        }
+        .arena {
+          height: 280px;
+        }
+        .msg {
+          bottom: 98px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hearts" id="hearts"></div>
+
+    <!-- PAGE 1 -->
+    <main class="card" id="askPage">
+      <div class="top">
+        <div class="badge">💌 Valentine Surprise</div>
+        <h1>
+          Will you be my Valentine,<br />
+          <span class="name">Tamanna Sarkar</span>?
+        </h1>
+        <p>There is only one correct answer 😌💘</p>
+      </div>
+
+      <section class="arena" aria-label="valentine buttons area">
+        <div class="buttons" id="buttonsArea">
+          <div class="msg" id="msgBox">Hover “No” if you dare 😼</div>
+
+          <button id="yesBtn" type="button">Yes 💖</button>
+          <button id="noBtn" type="button">No 🙃</button>
+        </div>
+      </section>
+
+      <div class="footer">Tip: This works best on phone + laptop ✨</div>
+    </main>
+
+    <!-- PAGE 2 -->
+    <main class="card yesPage" id="yesPage">
+      <div class="top">
+        <div class="badge">💞 She said YES!</div>
+        <div class="big">Yayyyyy! 😭💘</div>
+        <p>Okay now listen…</p>
+      </div>
+
+      <div class="loveCard">
+        <h2>To my Tamanna ❤️</h2>
+        <p>
+          I choose you — not just for Valentine’s Day, but for all the small
+          days too. The way you exist in my life makes everything softer,
+          brighter, and more meaningful.
+
+          <br /><br />
+          Thank you for being you. I’m lucky… and I’m not letting you go 😌💗
+
+          <br /><br />
+          Happy Valentine’s Day, my love.
+        </p>
+      </div>
+
+      <button class="backBtn" id="backBtn" type="button">
+        ⬅ Back (to tease “No” again)
+      </button>
+    </main>
+
+    <script>
+      // ======= Floating hearts background =======
+      const hearts = document.getElementById("hearts");
+      const heartEmojis = ["💗", "💖", "💘", "💕", "💞", "❤️", "💓"];
+
+      function spawnHearts() {
+        const count = 18;
+        for (let i = 0; i < count; i++) {
+          const s = document.createElement("div");
+          s.className = "heart";
+          s.textContent =
+            heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+          s.style.left = Math.random() * 100 + "vw";
+          s.style.top = 60 + Math.random() * 60 + "vh";
+          s.style.animationDuration = 8 + Math.random() * 10 + "s";
+          s.style.animationDelay = -Math.random() * 10 + "s";
+          s.style.fontSize = 14 + Math.random() * 22 + "px";
+          hearts.appendChild(s);
+        }
+      }
+      spawnHearts();
+
+      // ======= Main interaction =======
+      const askPage = document.getElementById("askPage");
+      const yesPage = document.getElementById("yesPage");
+
+      const yesBtn = document.getElementById("yesBtn");
+      const noBtn = document.getElementById("noBtn");
+
+      const msgBox = document.getElementById("msgBox");
+      const buttonsArea = document.getElementById("buttonsArea");
+
+      const messages = [
+        "Please Accept baby",
+        "No? Are you sure? 🥺",
+        "Okay… but you look extra cute today 😭",
+        "Wait wait, I brought chocolates 🍫",
+        "And flowers 🌹",
+        "And unlimited hugs 🫂",
+        "And forehead kisses 😚",
+        "Tamanna plssss 😔💗",
+        "You can’t click no… because it’s illegal 😼",
+        "Be my Valentine and I’ll annoy you forever 😌",
+        "Final offer: 100% love, 0% drama 💞",
+      ];
+
+      let noMoves = 0;
+
+      function clamp(n, min, max) {
+        return Math.max(min, Math.min(max, n));
+      }
+
+      function moveNoButton() {
+        const area = buttonsArea.getBoundingClientRect();
+        const btn = noBtn.getBoundingClientRect();
+
+        // Keep button inside the arena
+        const padding = 8;
+        const maxX = area.width - btn.width - padding;
+        const maxY = area.height - btn.height - padding;
+
+        // Random position
+        const x = clamp(Math.random() * maxX, padding, maxX);
+        const y = clamp(Math.random() * maxY, padding, maxY);
+
+        noBtn.style.left = x + "px";
+        noBtn.style.top = y + "px";
+        noBtn.style.right = "auto";
+        noBtn.style.bottom = "auto";
+
+        // Update message under Yes
+        const msg = messages[Math.min(noMoves, messages.length - 1)];
+        msgBox.textContent = msg;
+
+        noMoves++;
+
+        // After enough tries, make the Yes button a little bigger (cute effect)
+        if (noMoves === 5) yesBtn.style.transform = "scale(1.06)";
+        if (noMoves === 8) yesBtn.style.transform = "scale(1.10)";
+      }
+
+      // Move on hover and also on touch (mobile)
+      noBtn.addEventListener("mouseenter", moveNoButton);
+      noBtn.addEventListener(
+        "touchstart",
+        (e) => {
+          e.preventDefault();
+          moveNoButton();
+        },
+        { passive: false },
+      );
+
+      // If she somehow clicks No (rare), still move it and tease
+      noBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        moveNoButton();
+      });
+
+      // YES: show second page
+      yesBtn.addEventListener("click", () => {
+        askPage.style.display = "none";
+        yesPage.style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      // Back button
+      document.getElementById("backBtn").addEventListener("click", () => {
+        yesPage.style.display = "none";
+        askPage.style.display = "block";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      // Set initial message
+      msgBox.textContent = messages[0];
+    </script>
+  </body>
+</html>
